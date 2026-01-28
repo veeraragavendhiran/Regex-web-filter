@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Regex Web Filter</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2b5876, #4e4376);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0,0,0,0.7);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffcc70;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            background: #ffcc70;
+            color: #333;
+        }
+
+        /* Main Container */
+        .container {
+            flex: 1;
+            padding: 40px;
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #ffcc70;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            color: #ddd;
+        }
+
+        /* Form */
+        .form-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            text-align: left;
+            backdrop-filter: blur(6px);
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        input:focus, textarea:focus {
+            border: 2px solid #ffcc70;
+        }
+
+        button {
+            margin-top: 20px;
+            background: linear-gradient(135deg, #ffcc70, #ff6f61);
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Results */
+        .result-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 12px;
+            text-align: left;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .highlight {
+            background: #ffcc70;
+            color: #333;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
+        .error {
+            color: #ff6f61;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0,0,0,0.8);
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-top: auto;
+        }
+
+        footer p {
+            color: #ffcc70;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">🔍 Regex Web Filter</div>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="#">Docs</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1>Validate Your Text with Regex</h1>
+        <p class="subtitle">Enter a regex pattern and some text to find matches instantly.</p>
+
+        <form method="POST" class="form-box">
+            <label for="regex">Enter Regex Pattern:</label>
+            <input type="text" id="regex" name="regex" placeholder="e.g., \\d{3}-\\d{2}-\\d{4}" required>
+
+            <label for="text">Enter Text (IPs or any input):</label>
+            <textarea id="text" name="text" rows="5" placeholder="Enter your text here..." required></textarea>
+
+            <button type="submit">✨ Validate</button>
+        </form>
+
+        {% if result %}
+            <div class="result-box">
+                {% if result.error %}
+                    <p class="error">❌ {{ result.error }}</p>
+                {% else %}
+                    <h2>✅ Match Results</h2>
+                    <p><b>Pattern:</b> <span class="highlight">{{ result.pattern }}</span></p>
+                    <p><b>Total Matches:</b> <span class="highlight">{{ result.count }}</span></p>
+                    <p><b>Matches:</b> {{ result.matches }}</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>⚡ Built with Flask | Regex Web Filter © 2025</p>
+    </footer>
+</body>
+</html>
